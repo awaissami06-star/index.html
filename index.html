@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Poppins',sans-serif;
+  min-height:100vh;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.card{
+  background:rgba(255,255,255,0.22);
+  backdrop-filter:blur(18px);
+  width:92%;
+  max-width:420px;
+  padding:32px;
+  border-radius:22px;
+  box-shadow:0 30px 60px rgba(0,0,0,.35);
+  text-align:center;
+  animation:fadeIn .6s ease;
+}
+
+.hidden{display:none}
+
+h2{
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  color:white;
+  margin-bottom:14px;
+}
+
+p{color:white;margin-top:10px;font-size:15px}
+
+input{
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border-radius:14px;
+  border:none;
+  outline:none;
+  font-size:15px;
+}
+
+button{
+  margin-top:18px;
+  padding:14px;
+  width:100%;
+  border:none;
+  border-radius:14px;
+  background:#ff2e63;
+  color:white;
+  font-weight:600;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{
+  transform:translateY(-2px);
+  background:#ff174d;
+}
+
+.row{
+  display:flex;
+  gap:14px;
+}
+
+.no-btn{
+  background:#444;
+}
+.no-btn:hover{
+  background:#000;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.shake{
+  animation:shake .4s;
+}
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-6px)}
+  50%{transform:translateX(6px)}
+  75%{transform:translateX(-6px)}
+  100%{transform:translateX(0)}
+}
+
+.gif{
+  width:100%;
+  border-radius:18px;
+  margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="card" id="loginCard">
+  <h2>Only for My Love Filza 🔐 </h2>
+  <input type="password" id="loginPass" placeholder="Our secret word…">
+  <button onclick="checkLogin()">Enter ❤️</button>
+  <p id="loginMsg"></p>
+</div>
+
+<!-- QUESTIONS -->
+<div class="card hidden" id="questionCard">
+  <h2>💌 Just 3 Questions</h2>
+
+  <input id="q1" placeholder="Mainy first gift kya diya tha?">
+  <input id="q2" placeholder="Mujhsy shadi karogi bh ya nh?">
+  <input id="q3" placeholder="What is my favourite colour?">
+
+  <button onclick="checkAnswers()">Continue 💕</button>
+  <p id="qMsg"></p>
+</div>
+
+<!-- VALENTINE -->
+<div class="card hidden" id="valentineCard">
+  <h2>Will you be my Valentine? 💖</h2>
+  <div class="row">
+    <button onclick="yesClick()">YES 💘</button>
+    <button id="noBtn" class="no-btn" onclick="noClick()">NO 😏</button>
+  </div>
+  <p id="noMsg"></p>
+</div>
+
+<!-- FINAL -->
+<div class="card hidden" id="finalCard">
+  <h2>I love you Filza ❤️</h2>
+  <!-- Replace with your GIF -->
+  <img class="gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+</div>
+
+<script>
+let noCount = 0;
+
+function checkLogin(){
+  if(loginPass.value === "iloveyou"){
+    loginCard.classList.add("hidden");
+    questionCard.classList.remove("hidden");
+  }else{
+    loginMsg.textContent = "That's not our secret 😘";
+  }
+}
+
+function checkAnswers(){
+  const q1 = document.getElementById("q1").value.trim().toLowerCase();
+  const q2 = document.getElementById("q2").value.trim().toLowerCase();
+  const q3 = document.getElementById("q3").value.trim().toLowerCase();
+  const msg = document.getElementById("qMsg");
+
+  // Q1: First gift
+  if(!(q1 === "ring" || q1 === "انگوٹھی")){
+    msg.textContent = "ab itna bh nh yad kya ? 💔";
+    return;
+  }
+
+  // Q2: Marriage question
+  const yesAnswers = ["yes","haan","han","ji haan","y","ha"];
+  const noAnswers  = ["no","nahi","nah","na"];
+
+  if(yesAnswers.includes(q2)){
+    msg.textContent = "Madam g shukriya apka ❤️";
+  }else if(noAnswers.includes(q2)){
+    msg.textContent = "ye option apky pas nh hai 😌";
+    return;
+  }else{
+    msg.textContent = "Iska jawab soch samajh k dein 😌";
+    return;
+  }
+
+  // Q3: Favourite colour
+  if(q3 !== "white"){
+    msg.textContent = "Favourite colour bhi bhool gayi? 🥺";
+    return;
+  }
+
+  // ALL PASSED
+  setTimeout(()=>{
+    questionCard.classList.add("hidden");
+    valentineCard.classList.remove("hidden");
+  }, 900);
+}
+
+function noClick(){
+  noCount++;
+  noBtn.classList.add("shake");
+  setTimeout(()=>noBtn.classList.remove("shake"),400);
+
+  if(noCount === 1) noMsg.textContent = "dont do this 😒";
+  else if(noCount === 2) noMsg.textContent = "acha beta hoshiyari? 😏";
+  else noMsg.textContent = "madam please yes karden na 🥺";
+}
+
+function yesClick(){
+  valentineCard.classList.add("hidden");
+  finalCard.classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
